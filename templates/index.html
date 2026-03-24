@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibrant Feedback Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF0080;
+            --secondary: #7928CA;
+            --gradient: linear-gradient(45deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+            --google-blue: #4285F4;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--gradient);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 35px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        h2 {
+            color: #333;
+            font-weight: 800;
+            font-size: 26px;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        p.tagline {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 12px;
+            color: #555;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+            margin-left: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(121, 40, 202, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 0, 128, 0.2);
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        #success-ui {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .success-msg {
+            background: #e6fffa;
+            color: #2c7a7b;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 600;
+            border: 1px solid #b2f5ea;
+            margin-bottom: 20px;
+        }
+
+        /* --- GOOGLE REVIEW BOX STYLING --- */
+        .google-box {
+            display: none; /* Initially hidden */
+            background: #f8f9fa;
+            border: 2px dashed var(--google-blue);
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 20px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .google-btn {
+            background: var(--google-blue) !important;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 480px) {
+            .main-card { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-card">
+        <div id="survey-form">
+            <h2 id="displayShopName">We Love Your Feedback</h2>
+            <p class="tagline">Quickly share your thoughts with us!</p>
+
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="userName" placeholder="Your full name">
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="userMobile" placeholder="Enter 10 digit number" maxlength="10">
+            </div>
+
+            <div id="dynamic-questions-container"></div>
+
+            <div class="input-group">
+                <label>Rating</label>
+                <select id="rating">
+                    <option value="5">Excellent ⭐⭐⭐⭐⭐</option>
+                    <option value="4">Very Good ⭐⭐⭐⭐</option>
+                    <option value="3">Average ⭐⭐⭐</option>
+                    <option value="2">Poor ⭐⭐</option>
+                    <option value="1">Bad ⭐</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Comment</label>
+                <textarea id="feedback" rows="3" placeholder="Tell us more..."></textarea>
+            </div>
+
+            <button onclick="sendFeedback()" id="submitBtn">Submit Your Feedback</button>
+        </div>
+
+        <div id="success-ui">
+            <div class="success-icon">✨</div>
+            <h2 style="color: #2D3748;">Success!</h2>
+            <div class="success-msg">
+                Thanks for your feedback!<br>
+                It's stored in real-time.
+            </div>
+
+            <div id="google-box" class="google-box">
+                <div style="font-size: 24px; margin-bottom: 5px;">⭐</div>
+                <p style="font-size: 14px; font-weight: 700; color: #444; margin: 0 0 10px 0;">
+                    Aapka experience kamaal ka raha! Kya aap humein Google par support karenge?
+                </p>
+                <a href="https://maps.app.goo.gl/kkbaY5Qq2Tx28B3C9?g_st=ic" target="_blank" class="google-btn">
+                    Write Review on Google 🚀
+                </a>
+            </div>
+
+            <!-- <button onclick="location.reload()" style="background: #4A5568; padding: 10px; font-size: 14px; margin-top: 20px;">Submit New</button> -->
+        </div>
+    </div>
+
+    <script>
+        async function sendFeedback() {
+            const name = document.getElementById('userName').value.trim();
+            const mobileInput = document.getElementById('userMobile').value.trim();
+            const rating = parseInt(document.getElementById('rating').value); // String se number banaya
+            const feedback = document.getElementById('feedback').value.trim();
+            const btn = document.getElementById('submitBtn');
+
+            const customAnswers = {};
+            document.querySelectorAll('.custom-field').forEach(input => {
+                const question = input.getAttribute('data-question');
+                customAnswers[question] = input.value.trim();
+            });
+
+            if (!name || !mobileInput || !feedback) {
+                alert("Please fill all details!");
+                return;
+            }
+
+            if (mobileInput.length !== 10 || isNaN(mobileInput)) {
+                alert("Please enter 10-digit mobile number!");
+                return;
+            }
+
+            const formattedMobile = "+91" + mobileInput;
+            btn.innerText = "Submitting Response...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        name: name, 
+                        mobile: formattedMobile, 
+                        rating: rating, 
+                        feedback: feedback,
+                        extra_responses: customAnswers
+                    })
+                });
+
+                if (res.ok) {
+                    document.getElementById('survey-form').style.display = 'none';
+                    document.getElementById('success-ui').style.display = 'block';
+
+                    // 🔥 LOGIC: Agar 4 ya 5 star hai to hi Google Box dikhao
+                    if (rating >= 4) {
+                        document.getElementById('google-box').style.display = 'block';
+                    }
+                } else {
+                    alert("Database Error!");
+                    btn.innerText = "Submit Your Feedback";
+                    btn.disabled = false;
+                }
+            } catch (e) {
+                alert("Server Error!");
+                btn.innerText = "Submit Your Feedback";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
